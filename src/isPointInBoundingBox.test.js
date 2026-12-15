@@ -51,6 +51,17 @@ describe('isPointInBoundingBox', () => {
         ).toBe(true);
     });
 
+    it('should include either longitude for an edge on the antimeridian', () => {
+        const east = { minLat: -10, maxLat: 10, minLng: 170, maxLng: 180 };
+        const west = { minLat: -10, maxLat: 10, minLng: -180, maxLng: -170 };
+
+        expect(isPointInBoundingBox([-180, 0], east)).toBe(true);
+        expect(isPointInBoundingBox([180, 0], west)).toBe(true);
+        expect(isPointInBoundingBox([-179, 0], east)).toBe(false);
+        expect(isPointInBoundingBox([179, 0], west)).toBe(false);
+        expect(isPointInBoundingBox([-180, 11], east)).toBe(false);
+    });
+
     it('should work with the result of getBounds and any coordinate format', () => {
         const polygonBounds = getBounds([
             [7.4, 51.5],
