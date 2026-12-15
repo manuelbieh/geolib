@@ -24,7 +24,8 @@ const getCompassDirection = (
         );
     }
 
-    switch (Math.round(bearing / 22.5)) {
+    const sector = Math.round((bearing % 360) / 22.5);
+    switch ((sector + 16) % 16) {
         case 1:
             return 'NNE';
         case 2:

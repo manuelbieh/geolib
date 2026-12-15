@@ -29,6 +29,16 @@ describe('getCompassDirection', () => {
         expect(alwaysNorthEast).toHaveBeenCalledWith(origin, dest);
     });
 
+    it('should normalize signed and multi-turn custom bearings', () => {
+        const direction = (bearing) =>
+            getCompassDirection([0, 0], [1, 1], () => bearing);
+
+        expect(direction(-90)).toBe('W');
+        expect(direction(-405)).toBe('NW');
+        expect(direction(450)).toBe('E');
+        expect(direction(-11.25)).toBe('N');
+    });
+
     it('should throw if the bearing function does not return a number', () => {
         const returnString = () => NaN;
 
