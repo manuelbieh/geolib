@@ -6,14 +6,18 @@ type DistanceFn = (
     dest: GeolibInputCoordinates
 ) => number;
 
+// Rounding to meters before sorting can make distinct distances tie.
+const unroundedDistance: DistanceFn = (from, to) => getDistance(from, to, 0);
+
 // Sorts an array of coords by distance from a reference coordinate. The
 // points are returned as they were passed in, including extra properties.
 const orderByDistance = <T extends GeolibInputCoordinates>(
     point: GeolibInputCoordinates,
     coords: T[],
-    distanceFn: DistanceFn = getDistance
+    distanceFn: DistanceFn = unroundedDistance
 ): T[] => {
-    distanceFn = typeof distanceFn === 'function' ? distanceFn : getDistance;
+    distanceFn =
+        typeof distanceFn === 'function' ? distanceFn : unroundedDistance;
 
     // Calculate every distance once instead of twice per comparison
     return coords
