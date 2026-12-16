@@ -22,10 +22,11 @@ const computeDestinationPoint = (
     const phi1 = toRad(lat);
     const lambda1 = toRad(lng);
 
-    const phi2 = Math.asin(
+    const sinPhi2 =
         Math.sin(phi1) * Math.cos(delta) +
-            Math.cos(phi1) * Math.sin(delta) * Math.cos(theta)
-    );
+        Math.cos(phi1) * Math.sin(delta) * Math.cos(theta);
+    // At either pole, rounding can push the sine just outside [-1, 1].
+    const phi2 = Math.asin(Math.max(-1, Math.min(1, sinPhi2)));
 
     let lambda2 =
         lambda1 +
