@@ -1,4 +1,6 @@
 import computeDestinationPoint from './computeDestinationPoint';
+import { earthRadius } from './constants';
+import toRad from './toRad';
 import getDistance from './getDistance';
 
 const expectCloseCoords = (result, expected) => {
@@ -79,6 +81,20 @@ describe('computeDestinationPoint', () => {
         const destination = computeDestinationPoint(start, 10000, 90);
 
         expect(getDistance(start, destination, 0)).toBeCloseTo(10000, 6);
+    });
+
+    it('should return finite coordinates when arriving at either pole', () => {
+        const distance = toRad(8) * earthRadius;
+        for (const sign of [1, -1]) {
+            const point = computeDestinationPoint(
+                { latitude: sign * 82, longitude: 15 },
+                distance,
+                sign === 1 ? 0 : 180
+            );
+
+            expect(point.latitude).toBeCloseTo(sign * 90, 5);
+            expect(Number.isFinite(point.longitude)).toBe(true);
+        }
     });
 
     it('should use a custom radius', () => {
