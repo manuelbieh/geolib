@@ -25,8 +25,23 @@ const polygon = [
     { latitude: 51.513317451, longitude: 7.45574331 },
 ];
 
-describe('getLongitude', () => {
-    it('gets the longitude for a point', () => {
+describe('getPathLength', () => {
+    it('sums the distances between consecutive points', () => {
         expect(getPathLength(polygon)).toEqual(3375);
+    });
+
+    it('calls a custom distance function in travel order', () => {
+        const [a, b, c] = polygon;
+        const legs = [];
+        const length = getPathLength([a, b, c], (from, to) => {
+            legs.push([from, to]);
+            return from === a ? 100 : 200;
+        });
+
+        expect(legs).toEqual([
+            [a, b],
+            [b, c],
+        ]);
+        expect(length).toBe(300);
     });
 });
