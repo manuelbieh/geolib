@@ -2,8 +2,8 @@ import getDistance from './getDistance';
 import { GeolibInputCoordinates } from './types';
 
 type DistanceFn = (
-    point: GeolibInputCoordinates,
-    dest: GeolibInputCoordinates
+    from: GeolibInputCoordinates,
+    to: GeolibInputCoordinates
 ) => number;
 
 type Accumulated = {
@@ -19,7 +19,7 @@ const getPathLength = (
     return points.reduce(
         (acc: Accumulated, point: GeolibInputCoordinates) => {
             if (typeof acc === 'object' && acc.last !== null) {
-                acc.distance += distanceFn(point, acc.last);
+                acc.distance += distanceFn(acc.last, point);
             }
             acc.last = point;
             return acc;
