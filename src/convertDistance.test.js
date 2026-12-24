@@ -7,6 +7,11 @@ describe('convertDistance', () => {
         expect(convertDistance(1609.344, 'mi')).toEqual(1);
     });
 
+    it('uses the international nautical mile of 1852 meters', () => {
+        expect(convertDistance(1852, 'sm')).toEqual(1);
+        expect(convertDistance(1852000, 'sm')).toBeCloseTo(1000, 9);
+    });
+
     it('should throw if an invalid unit was used', () => {
         expect(() => convertDistance(150, 'invalid')).toThrow();
     });
