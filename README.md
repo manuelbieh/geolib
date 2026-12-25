@@ -348,6 +348,20 @@ geolib.getPathLength([
 
 Returns the length of the path in meters as number.
 
+By default, each segment is rounded to the nearest meter before it is added to the total. For densely sampled GPS tracks, short segments can round to zero. Pass a distance function with an accuracy of `0` to sum the unrounded distances and round only the final result.
+
+```js
+const track = [
+    { latitude: 0, longitude: 0 },
+    { latitude: 0, longitude: 0.000004 },
+    { latitude: 0, longitude: 0.000008 },
+];
+
+geolib.getPathLength(track); // 0 (each segment is about 0.45 m)
+const meters = geolib.getPathLength(track, (a, b) => geolib.getDistance(a, b, 0));
+Math.round(meters); // 1
+```
+
 ### `getDistanceFromLine(point, lineStart, lineEnd, accuracy = 1)`
 
 Gets the minimum distance from a point to a line of two points. The result is rounded to the given accuracy (in meters) like in [`getDistance`](#getdistancestart-end-accuracy--1). Pass `0` to get the unrounded distance.
