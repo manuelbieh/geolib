@@ -2,6 +2,18 @@ import getDistance from './getDistance';
 import getBoundsOfDistance from './getBoundsOfDistance';
 
 describe('getBoundsOfDistance', () => {
+    it('keeps the original coordinates at zero distance', () => {
+        const point = { latitude: 29, longitude: 123 };
+        expect(getBoundsOfDistance([123, 29], 0)).toEqual([point, point]);
+    });
+
+    it('keeps all longitudes at a pole even at zero distance', () => {
+        expect(getBoundsOfDistance([123, 90], 0)).toEqual([
+            { latitude: 90, longitude: -180 },
+            { latitude: 90, longitude: 180 },
+        ]);
+    });
+
     it('should return the top most north, east, south and west points for a given distance', () => {
         const point = { latitude: 34.090166, longitude: -118.276736555556 };
         const bounds1000meters = getBoundsOfDistance(point, 1000);

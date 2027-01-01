@@ -14,6 +14,15 @@ const getBoundsOfDistance = (
     const latitude = getLatitude(point);
     const longitude = getLongitude(point);
 
+    // A round trip through radians can move both corners off the point.
+    // At a pole the bounds must still include every longitude.
+    if (distance === 0 && latitude > MINLAT && latitude < MAXLAT) {
+        return [
+            { latitude, longitude },
+            { latitude, longitude },
+        ];
+    }
+
     const radLat = toRad(latitude);
     const radLon = toRad(longitude);
 
